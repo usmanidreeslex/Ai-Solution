@@ -183,7 +183,12 @@ form.addEventListener("submit", e => {
 
   if (CONTACT.email) {
     location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Project enquiry: " + d.service)}&body=${encodeURIComponent(body)}`;
-    statusLine.textContent = "Your email app is opening with the message ready to send.";
+    const gmail = document.createElement("a");
+    gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}&su=${encodeURIComponent("Project enquiry: " + d.service)}&body=${encodeURIComponent(body)}`;
+    gmail.target = "_blank";
+    gmail.rel = "noopener";
+    gmail.textContent = "open it in Gmail";
+    statusLine.replaceChildren("Your email app is opening. Nothing happened? You can ", gmail, ` or write to ${CONTACT.email}.`);
   } else if (CONTACT.whatsapp) {
     openWhatsApp(body);
     statusLine.textContent = "WhatsApp is opening with your message ready to send.";

@@ -642,6 +642,9 @@ document.querySelectorAll('.dot-grid').forEach(target => dotGrid(target, {
   stretch: 0.2,
   glow: 0.25,
   fade: 0.5,
-  intro: true
+  intro: true,
+  dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+  mouseInteraction: matchMedia('(hover: hover)').matches,
+  clickShock: matchMedia('(hover: hover)').matches
 }));
 })();

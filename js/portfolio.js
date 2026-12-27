@@ -57,7 +57,7 @@
   // In sites ki automatic tasveer nahi banti, is liye naam wala card dikhta hai
   const NO_PREVIEW = ["https://homeseekersaustralia.com.au/"];
 
-  const FIRST = 8; // cards shown before "Show all"
+  const FIRST = matchMedia("(max-width: 640px)").matches ? 4 : 8; // cards shown before "Show all"
   const grid = document.querySelector(".site-grid");
   if (!grid) return;
   const filters = document.querySelector(".filters");
@@ -78,6 +78,7 @@
     let tries = 0;
     image.alt = "";
     image.loading = "lazy";
+    image.decoding = "async";
     image.addEventListener("load", () => {
       const waiting = image.naturalWidth === 400 && image.naturalHeight === 300;
       if (!waiting) image.classList.add("ready");
