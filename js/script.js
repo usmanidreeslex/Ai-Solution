@@ -107,7 +107,7 @@ viewAll.addEventListener("click", () => {
 
 // Project popup
 const modal = $("#modal");
-$$(".project").forEach(p => p.addEventListener("click", () => {
+$$("button.project").forEach(p => p.addEventListener("click", () => {   // website cards are links to work.html
   $("#m-title").textContent = p.dataset.title;
   $("#m-text").textContent = p.dataset.text;
   $("#m-points").replaceChildren(...p.dataset.points.split("|").map(text => {

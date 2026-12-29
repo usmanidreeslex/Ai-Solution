@@ -2,6 +2,8 @@
 (() => {
   const loader = document.querySelector("#loader");
   if (!loader) return;
+  // coming back from work.html (index.html#projects): go straight to the section
+  if (location.hash) { loader.remove(); return; }
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SHOW = still ? 400 : 1500;   // kam se kam itni der loader dikhta hai (ms)
